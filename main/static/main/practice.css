@@ -1,0 +1,170 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(to right, #1e1e2f, #2c2c4a);
+  color: #f0f0f5;
+}
+
+.navbar {
+  position: fixed;        
+  top: 0;                 
+  left: 0;
+  width: 100%;            
+  background-color: #282c34;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;         
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); 
+}
+
+
+.navbar a {
+  color: #61dafb;
+  text-decoration: none;
+  margin: 0 15px;
+  font-size: 16px;
+}
+
+.navbar a:hover {
+  color: #21a1f1;
+}
+
+
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.container {
+  padding: 80px 15px 40px 15px;
+  max-width: 1300px;
+  margin: auto;
+}
+
+
+h1 {
+  font-size: 36px;
+  color: #61dafb;
+  text-align: center;
+}
+
+.quote-banner {
+  background-color: #373a4e;
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+  font-style: italic;
+  margin-bottom: 20px;
+  transition: background-color 0.3s ease, box-shadow 0.5s ease;
+  -webkit-transition: background-color 0.3s ease, box-shadow 0.5s ease;
+  -moz-transition: background-color 0.3s ease, box-shadow 0.5s ease;
+  -ms-transition: background-color 0.3s ease, box-shadow 0.5s ease;
+  -o-transition: background-color 0.3s ease, box-shadow 0.5s ease;
+}
+
+.quote-banner:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+  border-radius: 10px;
+}
+
+/*  Grid layout with 2 columns */
+.grid-layout {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); 
+  gap: 30px;
+  grid-auto-rows: auto; 
+  align-items: stretch; 
+  margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+  .grid-layout {
+    grid-template-columns: 1fr; 
+  }
+}
+
+
+
+
+/*  Common style for all days cards */
+.days-50,
+.days-100,
+.days-150,
+.days-200,
+.days-250,
+.days-300,
+.problems {
+  background-color: #2f3245;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.3s ease, box-shadow 0.5s ease;
+}
+
+
+/*  Hover effect */
+.days-50:hover,
+.days-100:hover,
+.days-150:hover,
+.days-200:hover,
+.days-250:hover,
+.days-300:hover,
+.problems:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+}
+
+
+/*  Link styling inside day boxes */
+.days-50 a,
+.days-100 a,
+.days-150 a,
+.days-200 a,
+.days-250 a,
+.days-300 a,
+.problems a {
+  color: #61dafb;
+  text-decoration: underline;
+}
+
+.days-50 a:hover,
+.days-100 a:hover,
+.days-150 a:hover,
+.days-200 a:hover,
+.days-250 a:hover,
+.days-300 a:hover,
+.problems a:hover {
+  color: #21a1f1;
+  text-decoration: none;
+}
+
+
+
+/** footer **/
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: #282c34; 
+  text-align: center;
+  padding: 15px 30px;
+  font-size: 14px;
+  color: #aaa;
+  z-index: 1000;
+  box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.2); 
+}
+

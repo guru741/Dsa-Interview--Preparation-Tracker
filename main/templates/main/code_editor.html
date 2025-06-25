@@ -1,0 +1,68 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{{ title }} - DSA Tracker</title>
+    <link rel="stylesheet" href="{% static 'main/code_editor.css' %}" />
+  </head>
+  <body>
+    <header>DSA Tracker - Code Editor</header>
+
+    <div class="container">
+      <div class="description-panel" id="description-panel">
+        <h2>{{ title }}</h2>
+
+        <div class="description-content">{{ description|safe }}</div>
+
+        {% if related_questions %}
+        <div class="related-questions">
+          <h3>Related Questions</h3>
+          <ul>
+            {% for q in related_questions|slice:":4" %}
+            <li>
+              <a
+                href="https://leetcode.com/problems/{{ q.titleSlug }}/"
+                target="_blank"
+              >
+                {{ q.title }}
+              </a>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+      </div>
+
+      <div class="resizer" id="resizer"></div>
+
+      <div class="editor-panel" id="editor-panel">
+        <div class="editor-header">
+          <select id="language-select">
+            <option value="python">Python</option>
+            <option value="cpp">C++</option>
+            <option value="java">Java</option>
+            <option value="javascript">JavaScript</option>
+            <option value="c">C</option>
+            <option value="rust">Rust</option>
+            <option value="php">PHP</option>
+            <option value="go">Go</option>
+            <option value="css">CSS</option>
+            <option value="html">HTML</option>
+            <option value="typescript">TypeScript</option>
+          </select>
+          <button id="run-btn">Run</button>
+          <button id="save-btn">Save</button>
+          <button id="submit-btn">Submit</button>
+        </div>
+        <div id="editor"></div>
+      </div>
+    </div>
+
+    <script>
+      window.editorTitle = "{{ title|escapejs }}";
+      window.csrfToken = "{{ csrf_token }}";
+    </script>
+    <script type="module" src="{% static 'js/code_editor.js' %}"></script>
+  </body>
+</html>

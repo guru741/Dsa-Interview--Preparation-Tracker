@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Dashboard - DSA Tracker</title>
+    <link rel="stylesheet" href="{% static 'main/dashboard.css' %}" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="navbar">
+      <div class="logo">DSA Tracker</div>
+      <div>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'topics' %}">Topics</a>
+        <a href="{% url 'progress' %}">Progress</a>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        {% comment %} <a href="{% url 'profile' %}">Profile</a> {% endcomment %}
+        {% if user.is_authenticated %}
+        <a href="{% url 'logout' %}">Sign Out</a>
+        {% else %}
+        <a href="{% url 'login' %}">Sign In</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="dashboard-container">
+      <h1>Welcome Back, {{ user.username }} 👋</h1>
+
+      <div class="stats-grid">
+        <div class="card">
+          <h2>Total Solved Problems</h2>
+          <p>{{ total_solved }}</p>
+        </div>
+        <div class="card">
+          <h2>Theory Topics Covered</h2>
+          <p>{{ total_theory_topics }}</p>
+        </div>
+        <div class="card">
+          <h2>Current Streak</h2>
+          <p>{{ current_streak }} Days</p>
+        </div>
+        <div class="card">
+          <h2>Badges</h2>
+          <p>{{ badge_count }}</p>
+        </div>
+        <div class="card">
+          <h2>Ranking</h2>
+          <p>#{{ ranking }}</p>
+        </div>
+      </div>
+
+      <h2 class="badge-title">Your Badges</h2>
+      <div class="badge-container">
+        {% for badge in badges %}
+        <div class="badge">
+          <img src="{{ badge.image_url }}" alt="{{ badge.name }}" />
+          <p>{{ badge.name }}</p>
+        </div>
+        {% empty %}
+        <p>No badges earned yet.</p>
+        {% endfor %}
+      </div>
+
+      <h2>Theory Questions Solved</h2>
+      <ul class="solved-questions-list">
+        {% for question in solved_theory_questions %}
+        <li>
+          <i class="fa fa-check-circle" style="color: #61dafb"></i> {{ question
+          }}
+        </li>
+        {% empty %}
+        <li>No theory questions solved yet.</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <footer>&copy; 2025 DSA Tracker. All rights reserved.</footer>
+  </body>
+</html>

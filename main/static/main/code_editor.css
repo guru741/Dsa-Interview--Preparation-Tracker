@@ -1,0 +1,190 @@
+body,
+html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: #1e1e2f;
+  color: #f0f0f5;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  background: #282c34;
+  padding: 12px 24px;
+  font-size: 24px;
+  font-weight: bold;
+  color: #61dafb;
+}
+
+.container {
+  flex: 1;
+  display: flex;
+  height: calc(100% - 56px);
+  width: 100%;
+}
+
+.description-panel {
+  width: 45%;
+  min-width: 200px;
+  background: #2c2c4a;
+  padding: 20px;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.description-panel h2 {
+  margin: 0;
+  padding-bottom: 8px;
+  border-bottom: none !important;
+}
+
+.description-content {
+  margin-top: 12px;
+  line-height: 1.5;
+  font-size: 16px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.resizer {
+  width: 5px;
+  background-color: #444;
+  cursor: col-resize;
+}
+
+.resizer:hover {
+  background-color: #666;
+}
+
+.editor-panel {
+  width: 50%;
+  min-width: 300px;
+  background: #1e1e2f;
+  padding: 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.editor-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+
+select {
+  background: #282c34;
+  border: 1px solid #61dafb;
+  color: #61dafb;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+select:focus {
+  outline: none;
+  border-color: #21a1f1;
+}
+
+#editor {
+  background-color: #1e1e2f;
+  border: 1px solid #444;
+  height: 500px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+button {
+  margin-left: 10px;
+  padding: 6px 12px;
+  background: #21a1f1;
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1a90d9;
+}
+.description-content {
+  margin-top: 10px;
+  line-height: 1; /* Reduced from 1.5 */
+  font-size: 18px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.description-content p,
+.description-content ul,
+.description-content li,
+.description-content pre {
+  margin: 6px 0; /* Reduce vertical spacing between elements */
+}
+.description-content ul {
+  margin: 4px 0 4px 20px;  /* less gap before and after the list */
+  padding-left: 16px;      /* slightly indented */
+}
+
+.description-content li {
+  margin: 1px 0;           /* reduce gap between list items */
+  line-height: 1;        /* tighter lines */
+}
+
+.related-questions h3 {
+  margin-top: 20px;
+  font-size: 18px;
+  color: #21a1f1;
+}
+
+.related-questions ul {
+  margin-top: 15px;
+  padding-left: 20px;
+  font-size: 15px;
+}
+
+.related-questions li {
+  margin-bottom: 10px; /* spacing between items */
+  transition: transform 0.2s ease;
+}
+
+.related-questions a {
+  color: #61dafb;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.related-questions a:hover {
+  color: #ffffff;
+  text-decoration: non;
+  font-weight: 500;
+  transform: translateX(4px); /* subtle hover shift */
+}
+
+.related-questions ul {
+  list-style: disc;
+  padding-left: 20px;
+  margin-top: 15px;
+  font-size: 15px;
+}
+
+.related-questions li {
+  margin-bottom: 10px;
+  transition: transform 0.2s ease;
+}
+
+.related-questions a {
+  color: #61dafb;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.related-questions a:hover {
+  color: #ffffff;
+  font-weight: 500;
+  transform: translateX(4px);
+}

@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Home - DSA Tracker</title>
+    <link rel="stylesheet" href="{% static 'main/practice.css' %}" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="navbar">
+      <div class="logo">DSA Tracker</div>
+      <div>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'topics' %}">Topics</a>
+        <a href="{% url 'progress' %}">Progress</a>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        {% comment %} <a href="{% url 'profile' %}">Profile</a> {% endcomment %}
+        {% if user.is_authenticated %}
+        <a href="{% url 'logout' %}">Sign Out</a>
+        {% else %}
+        <a href="{% url 'login' %}">Sign In</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="container">
+      <h1>Practice Session</h1>
+      <div class="quote-banner">“{{ quote }}”</div>
+
+      <div class="grid-layout">
+        <!-- 50 Days  -->
+        <div class="days-50">
+          <h3>50 Days Crash Course</h3>
+          <a href="{% url 'crash_course' 50 %}">Start Now →</a>
+        </div>
+
+        <!-- 100 Days  -->
+        <div class="days-100">
+          <h3>100 Days Crash Course</h3>
+          <a href="{% url 'crash_course' 100 %}">Start Now →</a>
+        </div>
+
+        <!-- 150 Days  -->
+        <div class="days-150">
+          <h3>150 Days Crash Course</h3>
+          <a href="{% url 'crash_course' 150 %}">Start Now →</a>
+        </div>
+
+        <!-- 200 days -->
+        <div class="days-200">
+          <h3>200 Days Crash Course</h3>
+          <a href="{% url 'crash_course' 200 %}">Start Now →</a>
+        </div>
+
+        <!-- 250 days -->
+        <div class="days-250">
+          <h3>250 Days Crash Course</h3>
+          <a href="{% url 'crash_course' 250 %}">Start Now →</a>
+        </div>
+
+        <!-- 300 days -->
+        <div class="days-300">
+          <h3>300 Days Crash Course</h3>
+          <a href="{% url 'crash_course' 300 %}">Start Now →</a>
+        </div>
+
+        <div class="problems">
+          <h3>All Problems</h3>
+          <a href="{% url 'crash_course' 9999 %}">Start Now →</a>
+        </div>
+      </div>
+    </div>
+
+    <footer>&copy; 2025 DSA Tracker. All rights reserved.</footer>
+  </body>
+</html>

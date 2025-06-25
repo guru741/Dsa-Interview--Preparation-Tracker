@@ -1,0 +1,103 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Progress - DSA Tracker</title>
+    <link rel="stylesheet" href="{% static 'main/progress.css' %}" />
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <div class="navbar">
+      <div class="logo">DSA Tracker</div>
+      <div class="links">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'topics' %}">Topics</a>
+        <a href="{% url 'progress' %}">Progress</a>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        {% comment %} <a href="{% url 'profile' %}">Profile</a> {% endcomment %}
+        {% if user.is_authenticated %}
+        <a href="{% url 'logout' %}">Sign Out</a>
+        {% else %}
+        <a href="{% url 'login' %}">Sign In</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Main Grid -->
+    <div class="main-grid">
+      <div class="left-panel">
+        <h2 id="topic-title">Select a Topic</h2>
+        <ul id="questions"></ul>
+      </div>
+
+      <div class="right-panel" id="bubble-chart"></div>
+    </div>
+
+    <footer>&copy; 2025 DSA Tracker. All rights reserved.</footer>
+
+    <script>
+      const data = {{ topics|safe }};
+      const questionMap = {{ questions_by_topic|safe }};
+
+      const width = 600;
+      const height = 600;
+
+      const svg = d3.select("#bubble-chart")
+        .append("svg")
+        .attr("width", width)
+        .attr("height", height)
+        .style("background", "#1e1e2f");
+
+      const pack = d3.pack()
+        .size([width, height])
+        .padding(5);
+
+      const root = pack(d3.hierarchy({ children: data }).sum(d => d.total));
+
+      const node = svg.selectAll("g")
+        .data(root.leaves())
+        .enter().append("g")
+        .attr("transform", d => `translate(${d.x},${d.y})`)
+        .style("cursor", "pointer")
+        .on("click", (event, d) => {
+          const topicName = d.data.name;
+          const questions = questionMap[topicName] || [];
+
+          const list = d3.select("#questions");
+          list.html("");
+
+          if (questions.length === 0) {
+            list.append("li").text("No questions available.");
+          } else {
+            questions.forEach(q => {
+              list.append("li").text(q);
+            });
+          }
+
+          d3.select("#topic-title").text(topicName);
+        });
+
+      node.append("circle")
+        .attr("r", d => d.r)
+        .attr("fill", "#333")
+        .attr("stroke", "#21a1f1")
+        .attr("stroke-width", 1.5);
+
+      node.append("text")
+        .text(d => d.data.name)
+        .attr("text-anchor", "middle")
+        .attr("dy", "-0.3em")
+        .style("fill", "#61dafb")
+        .style("font-size", "10px");
+
+      node.append("text")
+        .text(d => `${d.data.solved} / ${d.data.total}`)
+        .attr("text-anchor", "middle")
+        .attr("dy", "1em")
+        .style("fill", "#aaf")
+        .style("font-size", "10px");
+    </script>
+  </body>
+</html>

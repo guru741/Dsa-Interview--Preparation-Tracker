@@ -1,0 +1,17 @@
+{% extends "topic_detail.html" %}
+{% block content %}
+<div class="container">
+  <h2>Top {{ days }} DSA Questions</h2>
+  <ul style="list-style: none; padding: 0;">
+    {% for q in questions %}
+      <li style="margin-bottom: 10px; background-color: #2f3245; padding: 10px; border-radius: 6px;">
+        <a href="{% url 'code_editor' q.slug %}" style="text-decoration: none; color: #ffd;">
+          {{ q.title }}
+        </a>
+      </li>
+    {% empty %}
+      <li>No questions found.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Register - DSA Tracker</title>
+    <link rel="stylesheet" href="{% static 'main/register.css' %}" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="register-container">
+      <form method="post" class="register-form">
+        {% csrf_token %}
+        <h2>Welcome To</h2>
+        <h2>DSA Interview Practice Tracker</h2>
+        
+        {% for field in form %}
+          <div class="input-group">
+            {{ field.label_tag }}
+            {{ field }}
+            {% if field.errors %}
+              <div class="error">{{ field.errors.0 }}</div>
+            {% endif %}
+          </div>
+        {% endfor %}
+
+        <button type="submit" class="register-btn">Create Account</button>
+
+        <p class="login-link">
+          Already have an account?
+          <a href="{% url 'login' %}">Log in here</a>
+        </p> 
+      </form>
+    </div>
+  </body>
+</html>

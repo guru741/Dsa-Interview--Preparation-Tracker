@@ -1,0 +1,101 @@
+{% load static %} {% load slugify_extras %}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DSA Tracker</title>
+    <link rel="stylesheet" href="{% static 'main/home.css' %}" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="navbar">
+      <div class="logo">DSA Tracker</div>
+      <div>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'topics' %}">Topics</a>
+        <a href="{% url 'progress' %}">Progress</a>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        {% comment %} <a href="{% url 'profile' %}">Profile</a> {% endcomment %}
+        {% comment %} <a href="{% url 'register' %}">Register</a>
+        <a href="{% url 'login' %}">Login</a> {% endcomment %}
+        {% if user.is_authenticated %}
+        <a href="{% url 'logout' %}">Sign Out</a>
+        {% else %}
+        <a href="{% url 'login' %}">Sign In</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="container">
+      <h1>Welcome to DSA Interview Practice Tracker</h1>
+      <div class="quote-banner">“{{ quote }}”</div>
+
+      <div class="grid-layout">
+        <div class="left-panel">
+          <div class="search-container">
+            <input
+              type="text"
+              id="search-bar"
+              class="search-bar"
+              placeholder="Search questions..."
+            />
+            <i class="fas fa-search search-icon"></i>
+          </div>
+
+          <ul
+            class="questions-list"
+            id="question-list"
+            style="display: none"
+          ></ul>
+
+          <div class="highlight-box">
+            <h3>Today's Topic: {{ daily_question.title }}</h3>
+            {% if daily_question and daily_question.slug %}
+            <a href="{% url 'code_editor' daily_question.slug %}"
+              >Solve Now →</a
+            >
+            {% else %}
+            <p>No daily question available today.</p>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="right-panel">
+          <div class="summary-card">
+            <h3>Your Progress</h3>
+            <ul id="progress-summary">
+              <li>Total Topics: <span id="topic-count">0</span></li>
+              <li>Total Questions: <span id="total-questions">0</span></li>
+              <li>Solved: <span id="total-solved">0</span></li>
+              <li>Accuracy: <span id="accuracy">0%</span></li>
+            </ul>
+          </div>
+
+          <div class="summary-card" id="tip-card">
+            <h3>Suggested Tip</h3>
+            <p id="daily-tip">Loading tip...</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-buttons">
+        <a href="{% url 'practice' %}">Start Practice</a>
+        <a href="{% url 'topics' %}">View All Topics</a>
+        <a href="{% url 'leaderboard' %}">Leaderboard</a>
+      </div>
+    </div>
+
+    <footer>&copy; 2025 DSA Tracker. All rights reserved.</footer>
+
+    <script>
+      const topicData = {{ topics|safe }};
+      const allQuestions = {{ questions|safe }};
+    </script>
+    <script src="{% static 'js/home.js' %}"></script>
+  </body>
+</html>

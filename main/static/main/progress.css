@@ -1,0 +1,99 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(to right, #1e1e2f, #2c2c4a);
+  color: #f0f0f5;
+}
+
+.navbar {
+  background-color: #282c34;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar a {
+  color: #61dafb;
+  text-decoration: none;
+  margin: 0 15px;
+  font-size: 16px;
+}
+
+.navbar a:hover {
+  color: #21a1f1;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.main-grid {
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 0px; 
+  padding: 40px; 
+  margin: 0 auto;
+  max-width: 100vw; 
+}
+
+
+.left-panel {
+  width: 50%;
+  padding: 20px;
+  background-color: #2f3245;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.1);
+  height: 600px;
+  overflow-y: auto;
+}
+
+.right-panel {
+  width: 50%;
+}
+
+.left-panel h2 {
+  color: #61dafb;
+  margin-bottom: 20px;
+}
+
+.left-panel ul {
+  list-style: none;
+  padding: 0;
+}
+
+.left-panel li {
+  background: rgba(255, 255, 255, 0.05);
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 6px;
+  transition: 0.3s;
+  font-size: 14px;
+}
+
+.left-panel li:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+
+
+.left-panel {
+  width: 50%;
+}
+
+.right-panel {
+  width: 50%;
+}
+
+
+
+
+footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+  color: #aaa;
+}

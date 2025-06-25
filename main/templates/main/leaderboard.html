@@ -1,0 +1,71 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Leaderboard - DSA Tracker</title>
+    <link rel="stylesheet" href="{% static 'main/leaderboard.css' %}" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="navbar">
+      <div class="logo">DSA Tracker</div>
+      <div>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'topics' %}">Topics</a>
+        <a href="{% url 'progress' %}">Progress</a>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        {% comment %} <a href="{% url 'profile' %}">Profile</a> {% endcomment %}
+        {% if user.is_authenticated %}
+        <a href="{% url 'logout' %}">Sign Out</a>
+        {% else %}
+        <a href="{% url 'login' %}">Sign In</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="container">
+      <h1>Leaderboard</h1>
+      <div class="quote-banner">“{{ quote }}”</div>
+      <div class="leaderboard">
+        <h2>Toppers</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Name</th>
+              <th>Completed Problems</th>
+              <th>Points</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for user in leaderboard %}
+            <tr>
+              <td>
+                {% if user.rank == 1 %}
+                <span class="medal">🥇</span>
+                {% elif user.rank == 2 %}
+                <span class="medal">🥈</span>
+                {% elif user.rank == 3 %}
+                <span class="medal">🥉</span>
+                {% else %}
+                <span class="rank-number">{{ user.rank }}</span>
+                {% endif %}
+              </td>
+
+              <td>{{ user.name }}</td>
+              <td>{{ user.problems }}</td>
+              <td>{{ user.points }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <footer>&copy; 2025 DSA Tracker. All rights reserved.</footer>
+  </body>
+</html>
