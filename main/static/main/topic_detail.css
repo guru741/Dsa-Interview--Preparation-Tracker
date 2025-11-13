@@ -77,7 +77,7 @@ body {
 .questions-list li a {
   font-size: 18px;
   font-weight: 600;
-  color: #cfd4e8;
+  color: #243578;
   text-decoration: none;
   margin-bottom: 6px;
 }
@@ -98,7 +98,7 @@ body {
   cursor: pointer;
   padding: 10px;
   margin-bottom: 8px;
-  background-color: #f2f2f2;
+  background-color: #454a6b;
   border-radius: 6px;
   transition: background-color 0.2s;
 }
